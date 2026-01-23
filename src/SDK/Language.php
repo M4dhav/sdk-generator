@@ -70,9 +70,10 @@ abstract class Language
 
     /**
      * @param array $param
+     * @param string $lang Optional language variant (for multi-language SDKs)
      * @return string
      */
-    abstract public function getParamExample(array $param): string;
+    abstract public function getParamExample(array $param, string $lang = ''): string;
 
     /**
      * @param string $key
@@ -155,6 +156,21 @@ abstract class Language
     protected function toUpperSnakeCase($str): string
     {
         return \strtoupper($this->toSnakeCase($str));
+    }
+
+    /**
+     * Escape reserved keywords by prefixing with 'x'
+     *
+     * @param string $value
+     * @return string
+     */
+    public function escapeKeyword(string $value): string
+    {
+        if (in_array($value, $this->getKeywords())) {
+            return 'x' . $value;
+        }
+
+        return $value;
     }
 
     public function isPermissionString(string $string): bool
